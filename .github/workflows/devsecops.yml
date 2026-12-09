@@ -79,7 +79,7 @@ jobs:
           docker build -t logixpay-api:ci ./backend
           docker build -t logixportal:ci ./frontend
       - name: Trivy - backend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: logixpay-api:ci
           format: table
@@ -87,7 +87,7 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
       - name: Trivy - frontend
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: logixportal:ci
           format: table

@@ -28,8 +28,10 @@ $sk = Get-Val "aws_secret_access_key"
 $st = Get-Val "aws_session_token"
 if (-not $ak -or -not $sk -or -not $st) { Write-Host "Faltan valores en el archivo de credenciales." -ForegroundColor Red; exit 1 }
 
-gh secret set AWS_ACCESS_KEY_ID     --repo $Repo --env aws-academy --body $ak
-gh secret set AWS_SECRET_ACCESS_KEY --repo $Repo --env aws-academy --body $sk
-gh secret set AWS_SESSION_TOKEN     --repo $Repo --env aws-academy --body $st
+# Los valores se pasan por stdin, no como argumento: asi no quedan visibles en la lista de
+# procesos ni en el historial de la consola.
+$ak | gh secret set AWS_ACCESS_KEY_ID     --repo $Repo --env aws-academy
+$sk | gh secret set AWS_SECRET_ACCESS_KEY --repo $Repo --env aws-academy
+$st | gh secret set AWS_SESSION_TOKEN     --repo $Repo --env aws-academy
 
 Write-Host "Secretos actualizados en el environment 'aws-academy' de $Repo" -ForegroundColor Green
