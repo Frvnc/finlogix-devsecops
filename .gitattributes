@@ -1,0 +1,5 @@
+# Finales de linea: todo LF salvo los scripts de PowerShell (Windows)
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
