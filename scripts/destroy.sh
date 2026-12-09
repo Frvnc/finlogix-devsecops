@@ -11,13 +11,19 @@ BUCKET=$(aws cloudformation describe-stacks --stack-name "$STACK" --region "$REG
   --query "Stacks[0].Outputs[?OutputKey=='ArtifactsBucketName'].OutputValue" --output text 2>/dev/null || true)
 
 if [ -n "$BUCKET" ] && [ "$BUCKET" != "None" ]; then
+  # Detener el trail primero: si sigue entregando logs, el bucket vuelve a llenarse y el delete-stack falla.
+  aws cloudtrail stop-logging --name finlogix-trail --region "$REGION" 2>/dev/null || true
   echo "Vaciando bucket $BUCKET (objetos y versiones)..."
-  aws s3api list-object-versions --bucket "$BUCKET" --output json \
-    --query '{Objects: [Versions[].{Key:Key,VersionId:VersionId}, DeleteMarkers[].{Key:Key,VersionId:VersionId}][] }' \
-    > /tmp/versions.json
-  if grep -q '"Key"' /tmp/versions.json; then
-    aws s3api delete-objects --bucket "$BUCKET" --delete "file:///tmp/versions.json" >/dev/null
-  fi
+  TMP="$(mktemp ./versions.XXXXXX.json)"
+  while :; do
+    aws s3api list-object-versions --bucket "$BUCKET" --max-items 1000 --output json \
+      --query '{Objects: [Versions[].{Key:Key,VersionId:VersionId}, DeleteMarkers[].{Key:Key,VersionId:VersionId}][] }' \
+      > "$TMP"
+    grep -q '"Key"' "$TMP" || break
+    aws s3api delete-objects --bucket "$BUCKET" --delete "file://$TMP" >/dev/null
+  done
+  rm -f "$TMP"
+  echo "Bucket vacio."
 fi
 
 echo "Eliminando stack $STACK..."
