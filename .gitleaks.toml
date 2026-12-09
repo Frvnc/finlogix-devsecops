@@ -1,0 +1,10 @@
+# Configuracion de Gitleaks (Gate 1). Mantiene todas las reglas por defecto y solo
+# excluye el archivo de ejemplo, cuyos valores son de relleno. El .env real esta en .gitignore.
+title = "FinLogix - Gitleaks"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Plantilla .env.example con valores de ejemplo, sin credenciales reales"
+paths = ['''^\.env\.example$''']

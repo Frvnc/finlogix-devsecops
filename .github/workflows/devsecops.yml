@@ -27,10 +27,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Escanear historial y arbol de trabajo
-        uses: gitleaks/gitleaks-action@v2
+      - name: Instalar Gitleaks
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_VERSION: "8.24.3"
+        run: |
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin gitleaks
+          gitleaks version
+      - name: Escanear historial completo y arbol de trabajo
+        # Se usa el binario directo en lugar de gitleaks-action: la action calcula el rango
+        # before..after del push y falla en el primer push de una rama (commit anterior inexistente).
+        run: |
+          gitleaks git . --config .gitleaks.toml --redact --verbose --exit-code 1 \
+            --report-format sarif --report-path gitleaks-results.sarif
+      - name: Publicar reporte SARIF
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-results.sarif
+          path: gitleaks-results.sarif
 
   # ---------------------------------------------------------------------------
   # GATE 2 - Infraestructura como Codigo (cfn-lint + Checkov)
