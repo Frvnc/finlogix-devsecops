@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogixPortal - FinLogix Austral</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>LogixPortal</h1>
+    <p>Portal de transportistas y clientes - FinLogix Austral SpA</p>
+  </header>
+
+  <main>
+    <section id="login-section" class="card">
+      <h2>Iniciar sesión</h2>
+      <form id="login-form">
+        <label for="username">Usuario</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Entrar</button>
+      </form>
+      <p id="login-msg" class="msg"></p>
+    </section>
+
+    <section id="data-section" class="card hidden">
+      <div class="row">
+        <h2>Liquidaciones</h2>
+        <div>
+          <button id="btn-refresh">Actualizar</button>
+          <button id="btn-logout" class="secondary">Salir</button>
+        </div>
+      </div>
+      <p id="data-msg" class="msg"></p>
+      <table id="liq-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Guía</th>
+            <th>Transportista</th>
+            <th>Cliente</th>
+            <th>Ruta</th>
+            <th>Monto (CLP)</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <span id="health">Estado del servicio: consultando...</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

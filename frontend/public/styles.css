@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f3f5f8;
+  color: #1e2a38;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+header {
+  background: #1f3a5f;
+  color: #fff;
+  padding: 18px 28px;
+}
+header h1 { margin: 0; font-size: 22px; }
+header p { margin: 4px 0 0; opacity: 0.85; font-size: 14px; }
+main { flex: 1; padding: 24px; max-width: 1100px; width: 100%; margin: 0 auto; }
+.card {
+  background: #fff;
+  border: 1px solid #d9dee6;
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.card h2 { margin-top: 0; font-size: 18px; }
+.hidden { display: none; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+label { display: block; margin-top: 10px; font-size: 13px; font-weight: 600; }
+input {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px 10px;
+  margin-top: 4px;
+  border: 1px solid #b9c2cf;
+  border-radius: 4px;
+  font-size: 14px;
+}
+button {
+  margin-top: 14px;
+  padding: 8px 16px;
+  background: #1f3a5f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+button.secondary { background: #6b7a8f; }
+button:hover { opacity: 0.9; }
+.msg { font-size: 13px; color: #8a1c1c; min-height: 18px; }
+#data-msg { color: #4a5668; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+th, td { border: 1px solid #d9dee6; padding: 7px 9px; text-align: left; }
+th { background: #e8eef7; color: #1f3a5f; }
+.estado { font-weight: 600; text-transform: capitalize; }
+.estado.pagada { color: #1f7a3a; }
+.estado.autorizada { color: #1f5f9e; }
+.estado.pendiente { color: #9a6b00; }
+.estado.rechazada { color: #a32020; }
+footer {
+  background: #e8eef7;
+  color: #1f3a5f;
+  font-size: 12px;
+  padding: 8px 28px;
+}

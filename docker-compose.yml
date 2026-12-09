@@ -1,0 +1,33 @@
+# Entorno local para probar la aplicacion antes de desplegar en AWS.
+# Uso:  cp .env.example .env   (editar valores)   ->   docker compose up --build
+services:
+  backend:
+    build: ./backend
+    container_name: logixpay-api
+    env_file: .env
+    environment:
+      PORT: "3000"
+      APP_AZ: local
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build: ./frontend
+    container_name: logixportal
+    environment:
+      BACKEND_URL: http://backend:3000
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend

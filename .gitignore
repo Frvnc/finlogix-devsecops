@@ -1,0 +1,27 @@
+# Secretos y credenciales locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+aws-credentials*
+credentials
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Python / herramientas de lint
+__pycache__/
+.venv/
+venv/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Salidas de pruebas y reportes
+reports/
+*.log

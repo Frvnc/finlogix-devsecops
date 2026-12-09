@@ -1,0 +1,23 @@
+# Configuracion de Checkov (Security Gate 2 del pipeline)
+# Cada check omitido corresponde a un riesgo aceptado y documentado en el informe
+# (Paso 6, riesgos residuales). Todo lo demas debe pasar o el pipeline se detiene.
+framework:
+  - cloudformation
+compact: true
+quiet: true
+skip-check:
+  # Sin dominio propio no es posible emitir un certificado ACM, por lo que el ALB
+  # expone HTTP. Riesgo residual: falta de cifrado en transito en el borde.
+  - CKV_AWS_2    # ALB listener HTTPS
+  - CKV_AWS_103  # TLS 1.2 en listener (solo aplica a HTTPS)
+  - CKV_AWS_260  # puerto 80 abierto a 0.0.0.0/0 (es el ALB publico, esperado)
+  # El laboratorio usa cifrado administrado por AWS (SSE-S3 / clave por defecto de
+  # Secrets Manager y CloudTrail). Una CMK propia de KMS tiene costo mensual y no
+  # aporta en el alcance del proyecto. Riesgo residual: sin control de rotacion de clave.
+  - CKV_AWS_35   # CloudTrail con KMS CMK
+  - CKV_AWS_145  # S3 con KMS CMK
+  - CKV_AWS_149  # Secrets Manager con KMS CMK
+  # Logs de acceso de S3 y ALB requieren un segundo bucket y consumen presupuesto
+  # de AWS Academy. La auditoria del proyecto se cubre con CloudTrail.
+  - CKV_AWS_18   # S3 access logging
+  - CKV_AWS_91   # ALB access logging
