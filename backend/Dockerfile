@@ -14,6 +14,10 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
 
+# npm, npx y corepack no se usan en ejecucion (CMD es "node ..."). Se eliminan para reducir la
+# superficie de ataque: npm arrastra dependencias con CVEs (ej. cross-spawn CVE-2026-137199).
+RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn*
+
 # El usuario "node" (uid 1000) ya existe en la imagen oficial
 USER node
 EXPOSE 3000
